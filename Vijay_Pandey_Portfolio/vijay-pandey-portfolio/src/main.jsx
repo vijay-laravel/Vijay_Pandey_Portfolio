@@ -236,7 +236,7 @@ function App() {
                 <p>I'm also expanding my full-stack toolkit with React and foundational Python, and I’m open to both full-time opportunities and freelance development work.</p>
                 <div className="inline-links">
                   <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={14} /></a>
-                  <a href={profile.github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={14} /></a>
+                  {/* <a href={profile.github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={14} /></a> */}
                   <a href={`mailto:${profile.email}`}>Email me <ArrowUpRight size={14} /></a>
                 </div>
               </div>
