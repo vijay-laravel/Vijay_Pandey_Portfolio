@@ -181,7 +181,7 @@ function App() {
                 <h1>Building digital<br /><span className="gradient-text">systems that</span><br />move business.</h1>
               </Reveal>
               <Reveal delay={0.16}>
-                <p className="hero-lede">I'm <strong>Vijay Pandey</strong> — a backend-focused engineer with 5+ years of experience building web applications, logistics workflows and API-driven products.</p>
+                <p className="hero-lede">I'm <strong>Vijay Pandey</strong> — a backend-focused engineer with 6.5 years of experience building web applications, logistics workflows and API-driven products.</p>
               </Reveal>
               <Reveal delay={0.24}>
                 <div className="hero-actions">
@@ -243,7 +243,7 @@ function App() {
             </Reveal>
           </div>
           <div className="stats-row">
-            <div><strong>5+ Years</strong><span>Development experience</span></div>
+            <div><strong>6.5 Years</strong><span>Development experience</span></div>
             <div><strong>PHP</strong><span>Core strength</span></div>
             <div><strong>API</strong><span>Integrations</span></div>
             <div><strong>React</strong><span>Full-stack toolkit</span></div>
