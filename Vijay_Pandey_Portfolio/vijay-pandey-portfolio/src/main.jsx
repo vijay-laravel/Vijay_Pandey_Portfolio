@@ -44,7 +44,7 @@ const experience = [
       "Developed Laravel and MySQL backend features.",
       "Worked on API-driven business flows and integration-related functionality supporting vehicle commerce."
     ],
-    project: "Vehicle commerce platform", url: "https://aiv3portal.ibbtrade.com/", icon: Layers3
+    project: "Vehicle commerce platform", url: "https://piv3portal.autoinspekt.com", icon: Layers3
   },
   {
     company: "SISL Infotech Pvt. Ltd.", role: "PHP Developer", period: "Jan 2023 — May 2024",
