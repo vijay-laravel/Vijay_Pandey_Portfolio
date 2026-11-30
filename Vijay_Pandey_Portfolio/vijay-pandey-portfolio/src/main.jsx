@@ -1,3 +1,227 @@
+import React, { useState } from "react";
+import { createRoot } from "react-dom/client";
+import { motion } from "framer-motion";
+import {
+  ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Phone, MapPin,
+  Menu, X, Code2, Database, Workflow, Truck, Braces, GraduationCap,
+  ExternalLink, Terminal, Layers3, Cpu, Sparkles, UsersRound,
+  ReceiptText, Headset, BriefcaseBusiness, Wrench, PlugZap
+} from "lucide-react";
+import "./style.css";
+
+const profile = {
+  name: "Vijay Pandey",
+  role: "Senior Backend & Full-Stack Engineer",
+  location: "Rohini, Delhi, India",
+  phone: "+91 9889835795",
+  email: "vp.vijaypandey123@gmail.com",
+  linkedin: "https://linkedin.com/in/vijay-pandey-78346b104/"
+  // github: "https://github.com/vijay-laravel"
+};
+
+const skills = [
+  { title: "Backend Development", items: ["PHP", "Laravel", "CodeIgniter", "REST APIs", "Webhooks", "Python (Basic)"], icon: Braces },
+  { title: "Frontend Development", items: ["JavaScript", "React JS", "jQuery", "AJAX", "HTML5", "CSS3", "Bootstrap"], icon: Code2 },
+  { title: "Database & Performance", items: ["MySQL", "Query Optimization", "Database Design", "Redis"], icon: Database },
+  { title: "Integrations & Tools", items: ["Payment APIs", "Courier APIs", "OAuth / JWT", "Postman", "Git", "Composer", "Docker (Learning)"], icon: Workflow }
+];
+
+const experience = [
+  {
+    company: "Truxcargo", role: "PHP Developer", period: "Oct 2025 — Present",
+    summary: "Building and maintaining logistics and shipping workflows for a B2B shipping platform.",
+    points: [
+      "Develop CodeIgniter-based order creation, rate calculation, charge modifiers and vendor-selection workflows.",
+      "Integrate courier booking, tracking, pickup and NDR APIs; build billing, CSV import/export and admin features.",
+      "Investigate production issues, validate integrations and improve complex backend business logic."
+    ],
+    project: "Pafex", url: "https://mypafex/whitelabel/", icon: Truck
+  },
+  {
+    company: "Mahindra First Choice (TGAYS Tech Pvt. Ltd.)", role: "PHP Developer", period: "Sep 2024 — Jun 2025",
+    summary: "Worked on backend features for a certified used-car buying and selling platform.",
+    points: [
+      "Developed Laravel and MySQL backend features.",
+      "Worked on API-driven business flows and integration-related functionality supporting vehicle commerce."
+    ],
+    project: "Vehicle commerce platform", url: "https://aiv3portal.ibbtrade.com/", icon: Layers3
+  },
+  {
+    company: "SISL Infotech Pvt. Ltd.", role: "PHP Developer", period: "Jan 2023 — May 2024",
+    summary: "Contributed to backend development for TalentEdge, an eLearning platform.",
+    points: [
+      "Built and maintained Laravel backend functionality and API integrations.",
+      "Implemented application business logic and database-backed features."
+    ],
+    project: "TalentEdge", url: "https://talentedge.com/", icon: Code2
+  },
+  {
+    company: "Nimbus Post Pvt. Ltd.", role: "PHP Developer", period: "Jan 2022 — Jan 2023",
+    summary: "Worked on shipping and courier aggregation modules for a PAN-India logistics platform.",
+    points: [
+      "Developed CodeIgniter shipping and courier aggregation functionality.",
+      "Supported order-processing workflows and integrations with external delivery services."
+    ],
+    project: "NimbusPost", url: "https://ship.nimbuspost.com/", icon: Truck
+  },
+  {
+    company: "Pinnacle", role: "Core PHP Developer", period: "Nov 2020 — Nov 2021",
+    summary: "Developed backend functionality for an online SSC examination preparation platform.",
+    points: ["Maintained PHP application features, data handling and issue resolution."],
+    project: "SSC CGL Pinnacle", url: "https://ssccglpinnacle.com/", icon: GraduationCap
+  },
+  {
+    company: "72 Networks", role: "PHP Developer", period: "Sep 2019 — Aug 2020",
+    summary: "Contributed to an aggregator platform serving OEMs and microfinance institutions.",
+    points: ["Implemented and maintained PHP-backed application features and database workflows."],
+    project: "72 Networks", url: "https://www.72networks.com/", icon: Workflow
+  },
+  {
+    company: "Smaarambh Techno Management Pvt. Ltd.", role: "PHP Developer", period: "Mar 2019 — Aug 2019",
+    summary: "Worked on PHP application development and maintenance for customer-facing web products.",
+    points: ["Contributed to product-catalog and location-restricted deal workflows."],
+    project: "PCT Members", url: "https://pctmembers.com/", icon: Layers3
+  }
+];
+
+const projects = [
+  {
+    number: "01", title: "Logistics & Courier Management Platform",
+    type: "B2B logistics platform · TruxCargo",
+    description: "A multi-module shipping platform supporting shipment operations, courier integrations and customer-facing business workflows.",
+    points: ["Courier booking, tracking and vendor integrations", "Rate calculation, charge modifiers and order workflows", "B2B billing, invoice PDFs and reporting"],
+    tags: ["CodeIgniter", "PHP", "MySQL", "REST APIs"],
+    icon: Truck, link: "https://mypafex.in/"
+  },
+  {
+    number: "02", title: "CRM, Billing & Customer Operations",
+    type: "Platform modules · TruxCargo",
+    description: "Connected admin workflows for customer management, account operations, billing and support teams.",
+    points: ["Customer records, CS assignment and role permissions", "Single and bulk invoice workflows with due dates", "NDR updates, comments, attachments and support replies"],
+    tags: ["PHP", "MySQL", "jQuery", "AJAX"],
+    icon: ReceiptText, link: "https://mypafex.in/admin/"
+  },
+  {
+    number: "03", title: "Courier API Integrations",
+    type: "Integration workflows · Logistics",
+    description: "Backend integrations connecting shipping operations with external courier and delivery services.",
+    points: ["Booking, tracking, cancellation and pickup workflows", "API authentication, validation and error handling", "CSV-based imports/exports and operational updates"],
+    tags: ["REST APIs", "PHP", "JSON", "Postman"],
+    icon: PlugZap, link: "https://mypafex.in/"
+  }
+];
+
+const services = [
+  { icon: Code2, title: "Custom PHP & Laravel Development", text: "Backend features, business logic, admin panels and custom web application development." },
+  { icon: PlugZap, title: "API & Third-party Integrations", text: "Courier, payment and external API integrations, including debugging and error handling." },
+  { icon: Wrench, title: "Bug Fixing & Maintenance", text: "Troubleshooting, existing-code improvements, performance checks and ongoing feature updates." }
+];
+
+const capabilities = [
+  ["Logistics workflows", "Rate engines, volumetric weight calculations, shipping orders, NDR, shipment tracking and invoice generation."],
+  ["Third-party integrations", "Courier APIs, authentication, API error handling, CSV imports/exports and external service connectivity."],
+  ["Database & delivery", "MySQL query optimization, backend debugging, performance troubleshooting, Git collaboration and production support."]
+];
+
+const logisticsModules = [
+  {
+    title: "CRM & Customer Management", icon: UsersRound,
+    items: ["Customer management", "Sales and CS person assignment", "Customer-specific rate modifiers", "Customer support and communication", "User roles and permissions"]
+  },
+  {
+    title: "Billing & Invoice Management", icon: ReceiptText,
+    items: ["B2B invoice management", "Single and multiple customer invoices", "PDF invoice generation", "Due dates and customer notes", "Payment and outstanding tracking", "Profit and loss reports"]
+  },
+  {
+    title: "NDR & Support Management", icon: Headset,
+    items: ["NDR status management", "Customer comments and attachments", "Support team replies", "CS person assignment", "Export and reporting", "Email notifications"]
+  }
+];
+
+function Reveal({ children, delay = 0, className = "" }) {
+  return (
+    <motion.div
+      className={className}
+      initial={{ opacity: 0, y: 22 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.55, delay, ease: "easeOut" }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const nav = ["About", "Skills", "Experience", "Projects", "Services", "Contact"];
+  const closeMenu = () => setMenuOpen(false);
+
+  return (
+    <div className="site-shell">
+      <header className="topbar">
+        <a className="brand" href="#home" onClick={closeMenu}>
+          <span className="brand-mark">VP</span><span>VIJAY PANDEY<span className="brand-dot">.</span></span>
+        </a>
+        <button className="menu-toggle" aria-label="Toggle navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
+          {menuOpen ? <X /> : <Menu />}
+        </button>
+        <nav className={menuOpen ? "nav-links open" : "nav-links"} aria-label="Main navigation">
+          {nav.map(item => <a key={item} href={`#${item.toLowerCase()}`} onClick={closeMenu}>{item}</a>)}
+          <a className="nav-cta" href={`mailto:${profile.email}`}>Let's talk <ArrowUpRight size={15} /></a>
+        </nav>
+      </header>
+
+      <main>
+        <section className="hero section-wrap" id="home">
+          <div className="hero-grid">
+            <div className="hero-copy">
+              <Reveal><div className="eyebrow"><span className="pulse" /> OPEN TO JOBS & FREELANCE PROJECTS <span className="eyebrow-line" /></div></Reveal>
+              <Reveal delay={0.08}>
+                <h1>Building digital<br /><span className="gradient-text">systems that</span><br />move business.</h1>
+              </Reveal>
+              <Reveal delay={0.16}>
+                <p className="hero-lede">I'm <strong>Vijay Pandey</strong> — a backend-focused engineer with 5+ years of experience building web applications, logistics workflows and API-driven products.</p>
+              </Reveal>
+              <Reveal delay={0.24}>
+                <div className="hero-actions">
+                  <a className="button button-primary" href="#projects">Explore my work <ArrowDown size={16} /></a>
+                  <a className="button button-ghost" href={`mailto:${profile.email}`}>Hire me / Contact <ArrowUpRight size={16} /></a>
+                </div>
+              </Reveal>
+              <Reveal delay={0.3}>
+                <div className="hero-meta">
+                  <span><MapPin size={14} /> {profile.location}</span><span className="meta-separator" />
+                  <span><Terminal size={14} /> PHP · Laravel · MySQL · APIs · React</span>
+                </div>
+              </Reveal>
+            </div>
+            <Reveal delay={0.2} className="hero-art-wrap">
+              <div className="hero-art">
+                <div className="art-glow" /><div className="orbit orbit-one" /><div className="orbit orbit-two" />
+                <div className="code-window">
+                  <div className="window-head"><div className="window-dots"><i /><i /><i /></div><span>developer.php</span><span className="window-lock">●</span></div>
+                  <div className="code-body">
+                    <div><span className="ln">01</span><span className="code-purple">class</span> <span className="code-blue">Engineer</span> <span className="code-muted">{"{"}</span></div>
+                    <div><span className="ln">02</span>  <span className="code-purple">public</span> <span className="code-blue">$focus</span> = [</div>
+                    <div><span className="ln">03</span>    <span className="code-green">'backend'</span>,</div>
+                    <div><span className="ln">04</span>    <span className="code-green">'integrations'</span>,</div>
+                    <div><span className="ln">05</span>    <span className="code-green">'problem-solving'</span></div>
+                    <div><span className="ln">06</span>  ];</div>
+                    <div><span className="ln">07</span>  <span className="code-purple">public function</span> <span className="code-yellow">build</span>() {"{"}</div>
+                    <div><span className="ln">08</span>    <span className="code-purple">return</span> <span className="code-green">'impact'</span>;</div>
+                    <div><span className="ln">09</span>  {"}"}</div>
+                    <div><span className="ln">10</span><span className="code-muted">{"}"}</span></div>
+                    <div className="cursor-line"><span className="ln">11</span><span className="cursor" /></div>
+                  </div>
+                  <div className="window-foot"><span><span className="status-dot" /> BUILDING USEFUL SOFTWARE</span><span>UTF-8</span></div>
+                </div>
+                <div className="floating-chip chip-top"><Code2 size={15} /> Clean code</div>
+                <div className="floating-chip chip-bottom"><Cpu size={15} /> Backend focused</div>
+                <div className="art-index">01 / ENGINEERING</div>
+              </div>
+            </Reveal>
+          </div>
           <div className="hero-bottom"><span>SCROLL TO EXPLORE</span><div className="scroll-line" /><span className="hero-bottom-right">PORTFOLIO — 2026</span></div>
         </section>
 
