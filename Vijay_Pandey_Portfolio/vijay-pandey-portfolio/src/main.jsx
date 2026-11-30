@@ -35,7 +35,7 @@ const experience = [
       "Integrate courier booking, tracking, pickup and NDR APIs; build billing, CSV import/export and admin features.",
       "Investigate production issues, validate integrations and improve complex backend business logic."
     ],
-    project: "Pafex", url: "https://mypafex/whitelabel/", icon: Truck
+    project: "Pafex", url: "https://mypafex.in/", icon: Truck
   },
   {
     company: "Mahindra First Choice (TGAYS Tech Pvt. Ltd.)", role: "PHP Developer", period: "Sep 2024 — Jun 2025",
